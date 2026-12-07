@@ -1,0 +1,95 @@
+/* 1. Base & Screen Styles */
+.agenda-header,
+.agenda-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.25rem;
+    color: #000000;
+}
+
+.agenda-header {
+    text-align: center;
+}
+
+.agenda-title-block {
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.agenda-content {
+    margin: 0 50px;
+}
+
+.agenda-content h2 {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.agenda-content .item-note {
+    font-weight: normal;
+}
+
+.agenda-content > ol {
+    list-style-type: upper-roman;
+    font-weight: bold;
+}
+
+.agenda-content ol ol {
+    list-style-type: upper-alpha;
+    font-weight: normal;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    padding-left: 1.2em;
+}
+
+/* 2. Print Overrides (placed last so they naturally override screen styles) */
+@media print {
+    @page {
+        size: letter;
+        margin: 0;
+    }
+
+    header,
+    footer,
+    nav,
+    .sidebar,
+    .btn-download,
+    .cookie-banner,
+    .wagtail-userbar {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+        font-size: 12pt;
+        line-height: 1.2;
+        padding: 0.75in;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    main,
+    .agenda-header,
+    .agenda-content {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2, h3 {
+        break-after: avoid;
+    }
+
+    table,
+    .agenda-item,
+    .card {
+        break-inside: avoid;
+    }
+
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 90%;
+        color: #555;
+    }
+}

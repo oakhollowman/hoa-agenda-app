@@ -1,0 +1,64 @@
+/* agenda/static/agenda/css/agenda_admin.css */
+
+/* 1. Base font, color, and page-like margins inside the Draftail editor */
+.DraftEditor-root .public-DraftEditor-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.25rem;
+    color: #000000;
+    padding: 0 25px;
+}
+
+/* 2. Center and bold headings/meeting sections (H1, H2, H3) inside the editor */
+/* Center and bold headings (e.g., Meeting Section / H2) */
+.DraftEditor-root .public-DraftEditor-content h1,
+.DraftEditor-root .public-DraftEditor-content h2,
+.DraftEditor-root .public-DraftEditor-content h3,
+.DraftEditor-root .public-DraftEditor-content h4,
+.DraftEditor-root .public-DraftEditor-content h1 .public-DraftStyleDefault-ltr,
+.DraftEditor-root .public-DraftEditor-content h2 .public-DraftStyleDefault-ltr,
+.DraftEditor-root .public-DraftEditor-content h3 .public-DraftStyleDefault-ltr,
+.DraftEditor-root .public-DraftEditor-content h4 .public-DraftStyleDefault-ltr {
+    text-align: center !important;
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-top: 0.75em;
+    margin-bottom: 0.75em;
+}
+
+/* Hide Draftail's "heading2" block-type gutter label inside the editor */
+.DraftEditor-root .Draftail-block--header-two::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* 3. Center the first RichTextField (Header/Title block) if it uses normal paragraphs */
+[data-contentpath="header"] .DraftEditor-root .public-DraftStyleDefault-block,
+[data-contentpath="agenda_header"] .DraftEditor-root .public-DraftStyleDefault-block {
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* 4. Outer list (Depth 0): Upper-roman numerals and bold text */
+.DraftEditor-root .public-DraftStyleDefault-orderedListItem.public-DraftStyleDefault-depth0 {
+    font-weight: bold;
+}
+
+.DraftEditor-root .public-DraftStyleDefault-orderedListItem.public-DraftStyleDefault-depth0::before {
+    content: counter(ol0, upper-roman) ". " !important;
+    font-weight: bold;
+}
+
+/* 5. Inner nested list (Depth 1): Upper-alpha letters, normal weight, and stronger indentation */
+.DraftEditor-root .public-DraftStyleDefault-orderedListItem.public-DraftStyleDefault-depth1 {
+    font-weight: normal;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    margin-left: 2.5em !important;
+}
+
+.DraftEditor-root .public-DraftStyleDefault-orderedListItem.public-DraftStyleDefault-depth1::before {
+    content: counter(ol1, upper-alpha) ". " !important;
+    font-weight: normal;
+}
